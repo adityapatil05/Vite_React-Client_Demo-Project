@@ -28,7 +28,7 @@ browse products and place delivery orders.
 ## Project Structure
 
 ```text
-Git_Project/
+Vite_React-Client_Demo-Project/
 ├── Client/    # React/Vite frontend
 └── Server/    # Express API and MySQL routes
 ```
@@ -44,8 +44,8 @@ Git_Project/
 Clone the repository and install dependencies in both applications:
 
 ```bash
-git clone <repository-url>
-cd Git_Project
+git clone https://github.com/adityapatil05/Vite_React-Client_Demo-Project.git
+cd Vite_React-Client_Demo-Project
 
 cd Server
 npm install
@@ -90,12 +90,11 @@ registered email; each OTP expires after five minutes and is invalidated after
 five incorrect attempts. Passwords are stored as salted scrypt hashes.
 
 The dashboard also provides management sections for Products, Customers,
-Agents, Suppliers, and Finance. Each record is owned by the authenticated
-user; the administrator can view all records.
-Customer records contain contact, email, bill date, paid amount, and pending
-amount. Finance also provides a combined overview using product inventory
-value, customer pending amounts, supplier pending amounts, and Finance
-receivable or payable amounts.
+Agents, Suppliers, and Finance. Each record is owned by the authenticated user;
+the administrator can view all records. Customer records contain contact,
+email, bill date, paid amount, and pending amount. Finance also provides a
+combined overview using product inventory value, customer pending amounts,
+supplier pending amounts, and Finance receivable or payable amounts.
 Login display timestamps and MySQL connections use Indian Standard Time
 (`Asia/Kolkata`, `+05:30`). Bill dates and due dates are stored as date-only
 values, so they display on the same calendar date entered by the user.
@@ -138,9 +137,11 @@ sure the account was created in that same Aiven database.
 | `POST` | `/login/password-reset/request-otp` | No | Send password reset OTP |
 | `POST` | `/login/password-reset/verify-otp` | No | Verify OTP and update password |
 
+Send the token returned by `/login/verify-otp` in the protected request header:
 
-Send the token returned by `/login` in the protected request header:
-
+```http
+Authorization: Bearer <token>
+```
 
 ## Client Commands
 
@@ -175,7 +176,7 @@ Build `Client/` with `VITE_API_URL` set to the deployed server URL:
 VITE_API_URL=https://your-api.example.com npm run build
 ```
 
-Deploy the resulting `Client/dist/` folder as a static site. 
+Deploy the resulting `Client/dist/` folder as a static site.
 
 ## License
 
