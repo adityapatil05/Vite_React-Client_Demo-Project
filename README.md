@@ -5,6 +5,8 @@ and a Node.js/Express API backed by MySQL. Retailers can manage products,
 customers, suppliers, agents, inventory, orders, and finances. Customers can
 browse products and place delivery orders.
 
+![Retail Business Management Platform homepage](docs/screenshots/home.png)
+
 ## Features
 
 - Email-verified signup, login OTP, password reset OTP, and JWT authentication
