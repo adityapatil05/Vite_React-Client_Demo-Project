@@ -11,6 +11,13 @@ const pendingSignups = new Map();
 const pendingLoginOtps = new Map();
 const pendingPasswordResets = new Map();
 const OTP_LIFETIME_MS = 5 * 60 * 1000;
+
+const escapeHtml = (value) => String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 const MAX_OTP_ATTEMPTS = 5;
 const ADMIN_USERNAME = 'loki_adii';
 const INDIA_TIME_ZONE = 'Asia/Kolkata';
@@ -108,13 +115,16 @@ const isValidOtp = (record, otp) => {
     return crypto.timingSafeEqual(expectedHash, receivedHash);
 };
 
-const sendOtp = async (email, subject, username, otp) => sendEmail(
-    email,
-    subject,
-    `<p>Your one-time code for <strong>${username}</strong> is:</p>
+const sendOtp = async (email, subject, username, otp) => {
+    const safeUsername = escapeHtml(username);
+    return sendEmail(
+        email,
+        subject,
+        `<p>Your one-time code for <strong>${safeUsername}</strong> is:</p>
      <h2>${otp}</h2>
      <p>This code expires in 5 minutes and can be used only once.</p>`
-);
+    );
+};
 
 app.post('/signup/request-otp', async (request, response) => {
     const { username, password, passwordConfirmation, email, accountType } = request.body;
